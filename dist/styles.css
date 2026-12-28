@@ -303,6 +303,10 @@ button { cursor: pointer; }
 .career-module.completed .career-module-number { background:var(--success); color:#fff; }
 .career-module h2 { margin:6px 0 8px; }.career-module p { min-height:44px; color:var(--muted); line-height:1.6; }
 .career-tip { margin-top:14px; border-left:4px solid var(--primary); border-radius:8px; background:var(--surface-soft); padding:12px; color:var(--muted); }
+.mock-social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.mock-social-grid .card { padding:16px; }
+.mock-social-grid label { display:grid; gap:6px; margin:10px 0; color:var(--muted); font-size:12px; }
+.mock-social-grid input[type="text"], .mock-social-grid input[type="password"] { height:40px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--text); padding:0 10px; }
 .hardening-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .hardening-card { padding:16px; }.hardening-card h2 { margin:8px 0; }.hardening-card p { color:var(--muted); line-height:1.6; }
 .hardening-option { display:flex; align-items:center; gap:8px; margin:10px 0; color:var(--text); }.hardening-choice { width:100%; min-height:44px; margin:6px 0; border:1px solid var(--line); border-radius:8px; background:var(--surface-soft); color:var(--text); text-align:left; padding:8px 10px; }
@@ -429,7 +433,8 @@ button { cursor: pointer; }
   .soc-scenarios,
   .tcpdump-explain,
   .career-grid,
-  .hardening-grid { grid-template-columns:1fr; }
+  .hardening-grid,
+  .mock-social-grid { grid-template-columns:1fr; }
 }
 
 @media (min-width:651px) and (max-width:900px) {

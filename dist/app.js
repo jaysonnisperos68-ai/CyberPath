@@ -140,7 +140,7 @@
         </section>
         <aside class="card stats-card">
           <h3>${core.text("myProgress")}</h3>
-          <div class="stat-row"><div class="stat-icon">${icons.network}</div><div class="stat-copy"><strong>${completed}/4</strong><small>${core.text("lessonSections")}</small></div></div>
+          <div class="stat-row"><div class="stat-icon">${icons.network}</div><div class="stat-copy"><strong>${completed}/${networkingLesson.sections.length}</strong><small>${core.text("lessonSections")}</small></div></div>
           <div class="stat-row"><div class="stat-icon">${icons.quiz}</div><div class="stat-copy"><strong>${progress.quizPassed ? "1" : "0"}/1</strong><small>${core.text("quizPassed")}</small></div></div>
           <div class="stat-row"><div class="stat-icon">${icons.book}</div><div class="stat-copy"><strong>${progress.labTasks.length}/9</strong><small>${core.text("labTasks")}</small></div></div>
         </aside>
@@ -707,7 +707,7 @@ print(json.dumps(alerts, indent=2))</textarea>
       { id: "redhat-linux", number: 1, title: "Red Hat & Linux Security Terminal", description: "Logs, permissions, firewall, and Podman.", action: "open-redhat-lab" },
       { id: "redhat-hardening", number: 2, title: "Red Hat Hardening & SELinux", description: "SSH hardening, SELinux, and rootless containers.", action: "open-redhat-hardening-lab" },
       { id: "packet-analysis", number: 3, title: "Wireshark & tcpdump Lab", description: "HTTP, DNS, TCP, TLS, and packet filters.", action: "open-packet-analysis-lab" },
-      { id: "web-missions", number: 4, title: "Web Exploitation Missions", description: "Local OWASP Juice Shop and DVWA challenges.", action: "open-web-missions-lab" },
+      { id: "web-missions", number: 4, title: "Web Exploitation & Mock Account Missions", description: "Local OWASP labs plus safe mock account attack/defense.", action: "open-web-missions-lab" },
       { id: "soc-response", number: 5, title: "SOC Incident Response", description: "Attack logs, firewall rules, and code remediation.", action: "open-soc-lab" }
     ];
     const completed = modules.filter(module => progressData[module.id]).length;
@@ -855,6 +855,42 @@ Available: help, clear, ls -la, cat /var/log/secure, chmod 600 secret.txt, sudo 
       <div class="career-tip"><strong>Career Tip:</strong> ${language === "tl" ? "Sa Red Hat operations, i-test muna ang SSH at SELinux changes sa maintenance window at i-document ang rollback." : "In Red Hat operations, test SSH and SELinux changes during a maintenance window and document rollback."}</div>`;
   }
 
+  function mockSocialAccountLab() {
+    setActiveNav("career");
+    activeRoute = { view: "career", catalog: null, section: null, lab: "mock-social" };
+    viewContainer.innerHTML = `
+      <div class="page-heading"><div><h1>${language === "tl" ? "Mock Social Account Lab" : "Mock Social Account Lab"}</h1><p>${language === "tl" ? "Fictional account defense lab. Walang totoong social-media account o credentials." : "Fictional account defense lab. No real social-media account or credentials."}</p></div></div>
+      <div class="mock-social-grid">
+        <article class="card mock-login-card">
+          <span class="eyebrow">Simulated login</span>
+          <h2>Demo Account</h2>
+          <label>${language === "tl" ? "Username" : "Username"}<input id="mockUsername" value="demo-user"></label>
+          <label>${language === "tl" ? "Password" : "Password"}<input id="mockPassword" type="password" value="" placeholder="Demo password"></label>
+          <button class="primary-button" type="button" data-action="mock-login">Test login</button>
+          <pre id="mockLoginOutput" class="hardening-output">No login attempt yet.</pre>
+        </article>
+        <article class="card mock-defense-card">
+          <span class="eyebrow">Blue Team defenses</span>
+          <h2>${language === "tl" ? "I-enable ang mga protection" : "Enable protections"}</h2>
+          <label class="hardening-option"><input id="mockMfa" type="checkbox"> MFA enabled</label>
+          <label class="hardening-option"><input id="mockRateLimit" type="checkbox"> Rate limiting enabled</label>
+          <label class="hardening-option"><input id="mockStrongPassword" type="checkbox"> Strong password policy</label>
+          <label class="hardening-option"><input id="mockRecovery" type="checkbox"> Verified account recovery</label>
+          <button class="primary-button" type="button" data-action="apply-mock-defenses">Apply defenses</button>
+          <pre id="mockDefenseOutput" class="hardening-output">Defenses not configured.</pre>
+        </article>
+        <article class="card mock-audit-card">
+          <span class="eyebrow">Login audit</span>
+          <h2>${language === "tl" ? "Attack/defense log" : "Attack/defense log"}</h2>
+          <pre id="mockAuditLog">10:00 demo-user login attempt: no result
+10:01 system: waiting for attacker/defense test</pre>
+        </article>
+      </div>
+      <div class="career-tip"><strong>${language === "tl" ? "Real-world explanation" : "Real-world explanation"}:</strong> ${language === "tl"
+        ? "Mga tunay na account ay dapat protektahan gamit ang MFA, unique password, secure recovery, session revocation, at login alerts. Huwag subukan ang password guessing sa real social-media accounts."
+        : "Real accounts should use MFA, unique passwords, secure recovery, session revocation, and login alerts. Do not password-guess real social-media accounts."}</div>`;
+  }
+
   function webMissionsLab() {
     setActiveNav("lab");
     activeRoute = { view: "lab", catalog: null, section: null, lab: "web-missions" };
@@ -865,6 +901,7 @@ Available: help, clear, ls -la, cat /var/log/secure, chmod 600 secret.txt, sudo 
         <article class="card mission-card"><span class="eyebrow">Mission 2</span><h2>DOM XSS</h2><ol><li>Open only the local training search page</li><li>Test the supplied sample payload</li><li>Observe whether raw HTML executes</li><li>Recommend output encoding and sanitization</li></ol><button class="outline-button" data-copy-mission="&lt;iframe src='javascript:alert(\\&quot;xss\\&quot;)'&gt;">Copy payload</button></article>
         <article class="card mission-card"><span class="eyebrow">Mission 3</span><h2>SQL Injection Login Bypass</h2><ol><li>Open the local DVWA login</li><li>Use only the lab payload</li><li>Observe authentication behavior</li><li>Recommend parameterized queries</li></ol><button class="outline-button" data-copy-mission="' OR 1=1--">Copy payload</button><button class="primary-button" data-action="open-dvwa">Open DVWA</button></article>
         <article class="card mission-card"><span class="eyebrow">Mission 4</span><h2>Broken Access Control</h2><ol><li>Open Juice Shop locally</li><li>Try the known admin route only inside the lab</li><li>Document unauthorized access</li><li>Recommend server-side authorization checks</li></ol><button class="outline-button" data-copy-mission="/#/administration">Copy path</button><button class="primary-button" data-action="open-juice">Open Juice Shop</button></article>
+        <article class="card mission-card"><span class="eyebrow">Safety Lab</span><h2>Mock Social Account Defense</h2><ol><li>Test a fictional login</li><li>Enable MFA and rate limiting</li><li>Review password and recovery controls</li><li>Preserve the login audit log</li></ol><button class="primary-button" data-action="open-mock-social-lab">Open mock lab</button></article>
         <article class="card mission-card"><span class="eyebrow">Mission 3</span><h2>${language === "tl" ? "Gumawa ng finding report" : "Create a finding report"}</h2><ol><li>Set severity</li><li>Preserve screenshot/evidence</li><li>Explain impact</li><li>State remediation</li></ol><button class="outline-button" data-action="open-report-builder">Build Report</button></article>
       </div>`;
   }
@@ -1309,10 +1346,14 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       if (actionName === "open-packet-analysis-lesson") packetAnalysisView();
       if (actionName === "open-packet-analysis-lab") packetAnalysisLab();
       if (actionName === "apply-ssh-hardening") applySshHardening();
+      if (actionName === "mock-login") testMockLogin();
+      if (actionName === "apply-mock-defenses") applyMockDefenses();
+      if (actionName === "open-mock-social-lab") mockSocialAccountLab();
       if (actionName === "open-redhat-lab") redHatLab();
       if (actionName === "open-redhat-hardening-lab") redHatHardeningLab();
       if (actionName === "open-web-missions-lab") webMissionsLab();
       if (actionName === "open-soc-lab") socLab();
+      if (actionName === "open-mock-social-lab") mockSocialAccountLab();
       if (actionName === "open-dvwa") { setCareerProgress("web-missions", true); window.open("http://127.0.0.1:8083", "_blank", "noopener,noreferrer"); }
       if (actionName === "open-juice") { setCareerProgress("web-missions", true); window.open("http://127.0.0.1:3000", "_blank", "noopener,noreferrer"); }
       if (actionName === "apply-packet-filter") {
@@ -1496,6 +1537,48 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
     } else {
       output.textContent = "Hardening incomplete. Enable both secure settings before applying.";
     }
+  }
+
+  function applyMockDefenses() {
+    const mfa = document.getElementById("mockMfa")?.checked;
+    const rateLimit = document.getElementById("mockRateLimit")?.checked;
+    const strongPassword = document.getElementById("mockStrongPassword")?.checked;
+    const recovery = document.getElementById("mockRecovery")?.checked;
+    const output = document.getElementById("mockDefenseOutput");
+    const audit = document.getElementById("mockAuditLog");
+    const enabled = [mfa, rateLimit, strongPassword, recovery].filter(Boolean).length;
+
+    output.textContent = `${enabled}/4 defenses enabled\nMFA: ${mfa ? "enabled" : "missing"}\nRate limit: ${rateLimit ? "enabled" : "missing"}\nStrong password: ${strongPassword ? "enabled" : "missing"}\nRecovery: ${recovery ? "verified" : "missing"}`;
+    if (audit) audit.textContent = `10:00 account defense review\nEnabled protections: ${enabled}/4\nMissing controls: ${4 - enabled}`;
+    if (enabled === 4) setCareerProgress("mock-social-account", true);
+  }
+
+  function testMockLogin() {
+    const username = document.getElementById("mockUsername")?.value.trim();
+    const password = document.getElementById("mockPassword")?.value;
+    const output = document.getElementById("mockLoginOutput");
+    const audit = document.getElementById("mockAuditLog");
+    const mfa = document.getElementById("mockMfa")?.checked;
+    const rateLimit = document.getElementById("mockRateLimit")?.checked;
+    const now = new Date().toLocaleTimeString();
+
+    if (!username) {
+      output.textContent = "Enter the demo username.";
+      return;
+    }
+    if (password === "DemoPass123!") {
+      output.textContent = mfa
+        ? "Login accepted. MFA challenge required."
+        : "Login accepted. WARNING: MFA is not enabled.";
+    } else if (password) {
+      output.textContent = rateLimit
+        ? "Login denied. Rate limiting is active."
+        : "Login denied. WARNING: repeated attempts are not rate-limited.";
+    } else {
+      output.textContent = "Enter a demo password.";
+      return;
+    }
+    if (audit) audit.textContent = `${now} user=${username} login=attempted\nDefense state: MFA=${mfa ? "on" : "off"}, rateLimit=${rateLimit ? "on" : "off"}`;
   }
 
   function runLessonCommand(button) {
