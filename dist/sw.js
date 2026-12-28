@@ -1,4 +1,4 @@
-const CACHE_NAME = "cyberpath-v13";
+const CACHE_NAME = "cyberpath-v14";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const CORE_FILES = [
   "./data/terminal-commands.js",
   "./data/cmd-commands.js",
   "./data/powershell-commands.js",
+  "./data/redhat-commands.js",
   "./js/core.js",
   "./manifest.json",
   "./icon.svg"

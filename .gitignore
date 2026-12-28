@@ -1,0 +1,5 @@
+node_modules/
+android/
+CyberPath-debug.apk
+dist/homelab/evidence/
+.DS_Store

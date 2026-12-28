@@ -92,11 +92,11 @@
       : "Learn the basics of how devices connect and communicate across a network.";
 
     const roadmapName = language === "tl"
-      ? ["Nagsisimula", "Linux", "Web security", "SOC analyst"]
-      : ["Networking", "Linux basics", "Web security", "SOC analyst"];
+      ? ["Red Hat/Linux", "Hardening", "Packet analysis", "Web security", "SOC response"]
+      : ["Red Hat/Linux", "Hardening", "Packet analysis", "Web security", "SOC response"];
     const states = language === "tl"
-      ? ["Isinasagawa", "May available", "Naka-lock", "Naka-lock"]
-      : ["In progress", "Available", "Locked", "Locked"];
+      ? ["Available", "Available", "Available", "Available", "Available"]
+      : ["Available", "Available", "Available", "Available", "Available"];
 
     viewContainer.innerHTML = `
       <div class="page-heading">
@@ -144,6 +144,24 @@
           <div class="stat-row"><div class="stat-icon">${icons.quiz}</div><div class="stat-copy"><strong>${progress.quizPassed ? "1" : "0"}/1</strong><small>${core.text("quizPassed")}</small></div></div>
           <div class="stat-row"><div class="stat-icon">${icons.book}</div><div class="stat-copy"><strong>${progress.labTasks.length}/9</strong><small>${core.text("labTasks")}</small></div></div>
         </aside>
+      </div>`;
+    const redHatCatalog = window.redHatCommandCatalog || [];
+    const count = redHatCatalog.reduce((total, group) => total + group.commands.length, 0);
+    const redHatPanel = `
+      <div class="shell-reference redhat-reference">
+        <h3>${language === "tl" ? "Red Hat command reference" : "Red Hat command reference"} · ${count}</h3>
+        <input type="search" class="shell-search" data-redhat-search placeholder="${language === "tl" ? "Hanapin ang Red Hat command..." : "Search Red Hat command..."}">
+        ${redHatCatalog.map(group => `
+          <section class="command-category">
+            <h4>${group.category}</h4>
+            ${group.commands.map(([command, purpose, example, expected]) => `
+              <article class="command-item" data-redhat-command="${command.toLowerCase()}">
+                <button type="button" class="command-name" data-paste-redhat="${example.replace(/"/g, "&quot;")}"><code>${command}</code></button>
+                <p>${purpose}</p>
+                <div><strong>Example:</strong> <code>${example}</code></div>
+                <div><strong>Expected:</strong> <code>${expected}</code></div>
+              </article>`).join("")}
+          </section>`).join("")}
       </div>`;
   }
 
@@ -712,6 +730,27 @@ print(json.dumps(alerts, indent=2))</textarea>
         : "Document commands, evidence, impact, and remediation to build a portfolio useful for Red Hat, SOC, and Red Team roles."}</div>`;
   }
 
+  function buildRedHatCommandReference() {
+    const catalog = window.redHatCommandCatalog || [];
+    const count = catalog.reduce((total, group) => total + group.commands.length, 0);
+    return `
+      <div class="shell-reference redhat-reference">
+        <h3>${language === "tl" ? "Red Hat command reference" : "Red Hat command reference"} · ${count}</h3>
+        <input type="search" class="shell-search" data-redhat-search placeholder="${language === "tl" ? "Hanapin ang Red Hat command..." : "Search Red Hat command..."}">
+        ${catalog.map(group => `
+          <section class="command-category">
+            <h4>${group.category}</h4>
+            ${group.commands.map(([command, purpose, example, expected]) => `
+              <article class="command-item" data-redhat-command="${command.toLowerCase()}">
+                <button type="button" class="command-name" data-paste-redhat="${example.replace(/"/g, "&quot;")}"><code>${command}</code></button>
+                <p>${purpose}</p>
+                <div><strong>Example:</strong> <code>${example}</code></div>
+                <div><strong>Expected:</strong> <code>${expected}</code></div>
+              </article>`).join("")}
+          </section>`).join("")}
+      </div>`;
+  }
+
   function redHatLab() {
     setActiveNav("lab");
     activeRoute = { view: "lab", catalog: null, section: null, lab: "redhat" };
@@ -785,6 +824,7 @@ Available: help, clear, ls -la, cat /var/log/secure, chmod 600 secret.txt, sudo 
         <aside class="lab-sidebar">
           <div class="hint-card"><h3>${language === "tl" ? "How to use" : "How to use"}</h3><ol><li>${language === "tl" ? "Basahin ang mission." : "Read the mission."}</li><li>${language === "tl" ? "Pindutin ang paste button." : "Click the paste button."}</li><li>${language === "tl" ? "Pindutin ang Enter." : "Press Enter."}</li><li>${language === "tl" ? "Basahin ang output." : "Read the output."}</li></ol></div>
           <div class="hint-card"><h3>${language === "tl" ? "Mission output" : "Mission output"}</h3><pre id="redhatMissionOutput">${language === "tl" ? "Walang command na natapos pa." : "No command completed yet."}</pre></div>
+          ${buildRedHatCommandReference()}
         </aside>
       </div>`;
     updateRedHatMissionUI("cyberpath-redhat-missions-v1");
@@ -1123,7 +1163,17 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       } else if (clean === "podman ps") {
         response = "CONTAINER ID  IMAGE          STATUS        PORTS\nc0ffee42      lab-web:latest Up 12 minutes 127.0.0.1:3000->3000/tcp";
         completeMission("rootless-podman");
-      } else response = "Command not recognized. Type help.";
+      } else {
+        const catalog = window.redHatCommandCatalog || [];
+        let match = null;
+        for (const group of catalog) {
+          match = group.commands.find(([name]) => clean === name || clean.startsWith(`${name} `));
+          if (match) break;
+        }
+        response = match
+          ? `Purpose: ${match[1]}\nExample: ${match[2]}\nExpected: ${match[3]}`
+          : "Command not found in the Red Hat reference. Use help or search the command reference.";
+      }
       output.textContent += `${raw}\n${response}\n\n`;
       const missionOutput = document.getElementById("redhatMissionOutput");
       if (missionOutput) missionOutput.textContent = response;
@@ -1379,6 +1429,15 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       }
     }
 
+    const pasteRedHat = event.target.closest("[data-paste-redhat]");
+    if (pasteRedHat) {
+      const input = document.getElementById("labInput");
+      if (input) {
+        input.value = pasteRedHat.dataset.pasteRedhat;
+        input.focus();
+      }
+    }
+
     const quizOption = event.target.closest(".quiz-option");
     if (quizOption) {
       quizOption.parentElement.querySelectorAll(".quiz-option").forEach(option => option.classList.remove("selected"));
@@ -1450,7 +1509,33 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       const results = {
         whoami: "learner",
         pwd: "/home/learner",
-        "ls -la": "drwxr-xr-x  .\ndrwxr-xr-x  ..\n-rw-r--r--  note.txt\n-rwxr-xr-x  scan_lab.sh"
+        "ls -la": "drwxr-xr-x  .\ndrwxr-xr-x  ..\n-rw-r--r--  note.txt\n-rwxr-xr-x  scan_lab.sh",
+        hostname: "cyberlab",
+        "uname -a": "Linux cyberlab 6.8.0-101-generic #101-Ubuntu SMP x86_64 GNU/Linux",
+        uptime: " 10:30:00 up 2 hours, 1 user, load average: 0.10, 0.08, 0.02",
+        id: "uid=1000(learner) gid=1000(learner) groups=1000(learner),27(sudo)",
+        date: "Mon Dec 29 10:30:00 UTC 2026",
+        "cd /home/learner": "/home/learner",
+        "mkdir practice": "practice/",
+        "touch evidence.txt": "evidence.txt",
+        "cp note.txt note-backup.txt": "note-backup.txt",
+        "mv note.txt notes.txt": "notes.txt",
+        "rm note.txt": "(no output)",
+        "cat evidence.txt": "CyberPath evidence",
+        "head -n 5 /var/log/secure": "Dec 29 09:05 sshd[420]: Failed password",
+        "tail -n 5 /var/log/secure": "Dec 29 09:09 sshd[424]: Accepted password",
+        "grep -i failed /var/log/secure": "3 Failed password entries found",
+        "find /home -name '*.txt'": "/home/learner/note.txt",
+        "chmod 600 secret.txt": "-rw------- secret.txt",
+        "ls -l": "-rw-r--r-- 1 learner learner 128 Dec 29 evidence.txt",
+        "ps aux": "USER PID COMMAND\nlearner 420 bash\nlearner 510 sshd",
+        "systemctl status sshd": "sshd.service - Active: active (running)",
+        "journalctl -n 20": "(20 recent systemd log entries)",
+        "df -h": "/dev/sda1 20G 8G 12G 40%",
+        "du -sh /home/learner": "48K /home/learner",
+        "echo 'Hello CyberPath'": "Hello CyberPath",
+        "python3 script.py": "high-severity events: 1",
+        "bash script.sh": "Script completed successfully"
       };
       if (results[command]) {
         output.textContent = `$ ${command}\n${results[command]}\n\n${language === "tl" ? "Gumagana ang command at may nai-execute na output." : "The command executed and returned real lesson-style output."}`;
@@ -1462,11 +1547,27 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
     }
 
     if (type === "network") {
-      if (command === "ipconfig") {
-        output.textContent = `$ ipconfig\nWindows IP Configuration\n\nIPv4 Address. . . . . . . . . . . : 192.168.1.10\nSubnet Mask . . . . . . . . . . : 255.255.255.0\nDefault Gateway . . . . . . . . : 192.168.1.1`;
-        completeLabTask("lesson-ipconfig");
+      const networkResults = {
+        ipconfig: "$ ipconfig\nWindows IP Configuration\n\nIPv4 Address. . . . . . . . . . . : 192.168.1.10\nSubnet Mask . . . . . . . . . . : 255.255.255.0\nDefault Gateway . . . . . . . . : 192.168.1.1",
+        "ipconfig /all": "$ ipconfig /all\nHost Name . . . . . . . : cyberlab\nIPv4 Address . . . . . : 192.168.1.10\nDNS Servers . . . . . : 192.168.1.1",
+        ping: "$ ping 192.168.1.1\nReply from 192.168.1.1: bytes=32 time=12ms TTL=64\nPackets: Sent=4, Received=4, Lost=0",
+        "ping 192.168.1.1": "$ ping 192.168.1.1\nReply from 192.168.1.1: bytes=32 time=12ms TTL=64\nPackets: Sent=4, Received=4, Lost=0",
+        tracert: "$ tracert 192.168.1.1\n1 192.168.1.1 8 ms",
+        "tracert 192.168.1.1": "$ tracert 192.168.1.1\n1 192.168.1.1 8 ms",
+        "nslookup example.com": "$ nslookup example.com\nAddress: 93.184.216.34",
+        "ip a": "$ ip a\neth0 inet 192.168.1.10/24",
+        "ip route": "$ ip route\ndefault via 192.168.1.1 dev eth0",
+        "arp -a": "$ arp -a\n192.168.1.1 at aa-bb-cc-dd-ee-ff",
+        "netstat -ano": "$ netstat -ano\nTCP 0.0.0.0:3000 LISTENING",
+        "route print": "$ route print\nIPv4 Route Table: default route 0.0.0.0 via 192.168.1.1",
+        "curl -i http://127.0.0.1:3000": "$ curl -i http://127.0.0.1:3000\nHTTP/1.1 200 OK",
+        "ss -tulpn": "$ ss -tulpn\nLISTEN 127.0.0.1:3000"
+      };
+      if (networkResults[command]) {
+        output.textContent = `${networkResults[command]}\n\n${language === "tl" ? "Gumagana ang command at may tunay na lesson-style output." : "The command executed and returned real lesson-style output."}`;
+        completeLabTask(`lesson-${command.replace(/[^a-z0-Z]+/g, "-")}`);
       } else {
-        output.textContent = `${language === "tl" ? "Hindi natukoy ang command." : "Command not recognized."}\n${language === "tl" ? "Subukan ang ipconfig." : "Try ipconfig."}`;
+        output.textContent = `${language === "tl" ? "Hindi natukoy ang command." : "Command not recognized."}\n${language === "tl" ? "Subukan ang ipconfig, ping, tracert, nslookup, ip a, netstat -ano, o route print." : "Try ipconfig, ping, tracert, nslookup, ip a, netstat -ano, or route print."}`;
       }
     }
   }
@@ -1583,10 +1684,15 @@ ${language === "tl" ? "Tamang structured answer sa browser lab." : "Correct stru
   }
 
   document.addEventListener("input", event => {
-    if (!event.target.matches("[data-command-search], [data-shell-search]")) return;
+    if (!event.target.matches("[data-command-search], [data-shell-search], [data-redhat-search]")) return;
     const query = event.target.value.trim().toLowerCase();
     document.querySelectorAll("[data-command-row]").forEach(row => {
       row.hidden = query && !row.dataset.commandRow.includes(query);
+    });
+    document.querySelectorAll("[data-redhat-command]").forEach(row => {
+      row.hidden = event.target.matches("[data-redhat-search]")
+        ? query && !row.dataset.redhatCommand.includes(query)
+        : false;
     });
   });
 

@@ -127,7 +127,7 @@ button { cursor: pointer; }
 .stat-copy small { color:var(--muted); }
 
 .roadmap-card { margin-top:22px; padding:22px 24px 18px; }
-.roadmap-preview { display:grid; grid-template-columns:repeat(4,1fr); }
+.roadmap-preview { display:grid; grid-template-columns:repeat(5,1fr); }
 .roadmap-step { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0; }
 .roadmap-step:not(:last-child)::after { content:""; position:absolute; z-index:0; top:21px; left:calc(50% + 24px); width:calc(100% - 48px); height:2px; background:var(--line); }
 .roadmap-step.done:not(:last-child)::after { background:#61bdb9; }
