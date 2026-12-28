@@ -1,0 +1,22 @@
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v19.0.0
+    container_name: cyberpath-juice-shop
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: cyberpath-dvwa
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8083:80"
+
+  cyberlab:
+    build:
+      context: ./cyberlab
+    container_name: cyberpath-custom-lab
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8084:8084"

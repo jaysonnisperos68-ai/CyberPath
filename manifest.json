@@ -1,0 +1,19 @@
+{
+  "name": "CyberPath",
+  "short_name": "CyberPath",
+  "description": "Beginner cybersecurity learning and hands-on laboratories",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

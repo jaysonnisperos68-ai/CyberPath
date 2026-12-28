@@ -1,0 +1,9 @@
+{
+  "appId": "com.cyberpath.learning",
+  "appName": "CyberPath",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

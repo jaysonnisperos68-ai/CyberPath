@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CyberPath - Networking Fundamentals</title>
+  <meta name="theme-color" content="#08111f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CyberPath home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3zm0 4v10m-4-6h8" /></svg>
+        </span>
+        <span>Cyber<span>Path</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2"/><circle cx="18" cy="7" r="2"/><path d="M8 17h3a3 3 0 003-3V10a3 3 0 013-3h1"/></svg>
+          Roadmap
+        </button>
+        <button class="nav-item" data-view="lesson">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H11v16H6.5A2.5 2.5 0 004 21.5v-16zM20 5.5A2.5 2.5 0 0017.5 3H13v16h4.5a2.5 2.5 0 012.5 2.5v-16z"/></svg>
+          Lessons
+        </button>
+        <button class="nav-item" data-view="lab">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 15h10"/></svg>
+          Labs
+        </button>
+        <button class="nav-item" data-view="tools">
+          <svg viewBox="0 0 24 24"><path d="M14 6l4-4 4 4-4 4M3 21l11-11M14 10l-4-4-3 3 4 4z"/></svg>
+          Tools
+        </button>
+        <button class="nav-item" data-view="career">
+          <svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z"/></svg>
+          Career
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="level-card">
+          <div class="level-row"><span>Level 1</span><strong id="sidebarPercent">0%</strong></div>
+          <div class="progress-track"><span id="sidebarProgress"></span></div>
+          <small id="sidebarXp">0 XP</small>
+        </div>
+        <button class="profile-button" id="profileButton" type="button">
+          <span class="avatar">J</span>
+          <span class="profile-copy"><strong>Jayson D.</strong><small>Beginner</small></span>
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-actions">
+          <button class="theme-button" id="themeButton" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 018.5 4a8.5 8.5 0 1011.5 11.5z"/></svg>
+          </button>
+          <button class="language-button" id="languageButton" type="button" aria-label="Translate lesson">
+            <span id="languageCode">EN</span>
+            <span id="languageLabel">English</span>
+          </button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="streak"><span>🔥</span><strong id="streakCount">3</strong><small>day streak</small></div>
+        </div>
+      </header>
+
+      <div class="view-container" id="viewContainer"></div>
+      <footer class="app-footer">
+        <span>Created by Jayson D.</span>
+        <span>December 28, 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./lessons/networking.js"></script>
+  <script src="./lessons/linux.js"></script>
+  <script src="./lessons/security-operations.js"></script>
+  <script src="./lessons/red-blue.js"></script>
+  <script src="./lessons/scripting.js"></script>
+  <script src="./lessons/packet-analysis.js"></script>
+  <script src="./data/terminal-commands.js"></script>
+  <script src="./data/cmd-commands.js"></script>
+  <script src="./data/powershell-commands.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

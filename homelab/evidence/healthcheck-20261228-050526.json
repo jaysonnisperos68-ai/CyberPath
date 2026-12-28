@@ -1,0 +1,18 @@
+{
+  "CheckedAt": "2026-12-28T05:05:29.1113052+08:00",
+  "Targets": [
+    {
+      "Name": "OWASP Juice Shop",
+      "Url": "http://127.0.0.1:3000",
+      "HttpStatus": 200,
+      "CheckedAt": "2026-12-28T05:05:26.2314344+08:00"
+    },
+    {
+      "Name": "DVWA",
+      "Url": "http://127.0.0.1:8083",
+      "HttpStatus": 200,
+      "CheckedAt": "2026-12-28T05:05:26.2761650+08:00"
+    }
+  ],
+  "Containers": null
+}

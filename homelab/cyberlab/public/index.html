@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPath Custom Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <span class="badge">AUTHORIZED LOCAL LAB</span>
+      <h1>CyberPath Code Lab</h1>
+      <p>Practice web security concepts on loopback-only services.</p>
+    </header>
+
+    <section class="grid">
+      <article>
+        <h2>1. Object Access</h2>
+        <p>Change the user ID. A missing authorization check may expose another user record.</p>
+        <label>User ID <input id="userId" type="number" value="1" min="1"></label>
+        <button id="loadUser">Load user</button>
+        <pre id="userResult"></pre>
+      </article>
+
+      <article>
+        <h2>2. Reflected HTML</h2>
+        <p>Submit text that is displayed without HTML escaping.</p>
+        <label>Input <input id="xssInput" type="text" value="&lt;b&gt;Hello&lt;/b&gt;"></label>
+        <button id="runReflect">Reflect</button>
+        <div id="reflectResult"></div>
+      </article>
+
+      <article>
+        <h2>3. Weak Login</h2>
+        <p>Test a deliberately weak account rule. Use the lab credentials only.</p>
+        <label>Username <input id="loginName" type="text" value="alice"></label>
+        <label>Password <input id="loginPassword" type="password" value="alice123"></label>
+        <button id="login">Login</button>
+        <pre id="loginResult"></pre>
+      </article>
+
+      <article>
+        <h2>4. Unsafe Search</h2>
+        <p>Search records using a simple unsafe in-memory filter.</p>
+        <label>Search <input id="searchInput" type="text" value="analyst"></label>
+        <button id="search">Search</button>
+        <pre id="searchResult"></pre>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

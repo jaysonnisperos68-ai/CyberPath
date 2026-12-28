@@ -1,0 +1,5 @@
+[
+  {"time": "09:00", "severity": "low", "source": "homelab"},
+  {"time": "09:05", "severity": "high", "source": "homelab"},
+  {"time": "09:10", "severity": "medium", "source": "homelab"}
+]

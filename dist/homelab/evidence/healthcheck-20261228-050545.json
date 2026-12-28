@@ -1,0 +1,21 @@
+{
+  "CheckedAt": "2026-12-28T05:05:47.6225936+08:00",
+  "Targets": [
+    {
+      "Name": "OWASP Juice Shop",
+      "Url": "http://127.0.0.1:3000",
+      "HttpStatus": 200,
+      "CheckedAt": "2026-12-28T05:05:45.4084563+08:00"
+    },
+    {
+      "Name": "DVWA",
+      "Url": "http://127.0.0.1:8083",
+      "HttpStatus": 200,
+      "CheckedAt": "2026-12-28T05:05:45.4587243+08:00"
+    }
+  ],
+  "Containers": [
+    "Names: cyberpath-juice-shop | Status: Up 11 minutes | Ports: 127.0.0.1:3000->3000/tcp",
+    "Names: cyberpath-dvwa | Status: Up 2 minutes | Ports: 127.0.0.1:8083->80/tcp"
+  ]
+}
