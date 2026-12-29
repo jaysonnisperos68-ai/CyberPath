@@ -1,4 +1,4 @@
-const CACHE_NAME = "cyberpath-v15";
+const CACHE_NAME = "cyberpath-v16";
 const CORE_FILES = [
   "./",
   "./index.html",

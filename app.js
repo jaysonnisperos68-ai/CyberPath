@@ -144,7 +144,25 @@
           <div class="stat-row"><div class="stat-icon">${icons.quiz}</div><div class="stat-copy"><strong>${progress.quizPassed ? "1" : "0"}/1</strong><small>${core.text("quizPassed")}</small></div></div>
           <div class="stat-row"><div class="stat-icon">${icons.book}</div><div class="stat-copy"><strong>${progress.labTasks.length}/9</strong><small>${core.text("labTasks")}</small></div></div>
         </aside>
-      </div>`;
+      </div>
+      <article class="card study-plan-card">
+        <div class="study-plan-heading"><div><span class="eyebrow">7-Day Beginner Plan</span><h2>${language === "tl" ? "Ano ang gagawin ngayong linggo" : "What to do this week"}</h2></div><strong id="studyPlanCount">0/7</strong></div>
+        <div class="study-plan-list">${[
+          ["Day 1", "Networking basics", "Networks, IP, subnet, gateway"],
+          ["Day 2", "Linux navigation", "pwd, ls, cd, cat, chmod"],
+          ["Day 3", "Red Hat services", "systemctl, journalctl, users"],
+          ["Day 4", "Packet analysis", "Wireshark, tcpdump, HTTP/DNS filters"],
+          ["Day 5", "Firewall and SELinux", "firewall-cmd, getenforce, setenforce"],
+          ["Day 6", "Mock account defense", "MFA, password policy, recovery, audit"],
+          ["Day 7", "Report and review", "Build a finding report and review weak areas"]
+        ].map((day, index) => `<label class="study-plan-item"><input type="checkbox" data-study-day="${index + 1}"><span><strong>${day[0]} · ${day[1]}</strong><small>${day[2]}</small></span></label>`).join("")}</div>
+      </article>`;
+    const savedStudyPlan = getStudyPlan();
+    document.querySelectorAll("[data-study-day]").forEach(input => {
+      input.checked = savedStudyPlan.includes(Number(input.dataset.studyDay));
+      input.addEventListener("change", saveStudyPlan);
+    });
+    saveStudyPlan();
     const redHatCatalog = window.redHatCommandCatalog || [];
     const count = redHatCatalog.reduce((total, group) => total + group.commands.length, 0);
     const redHatPanel = `
@@ -727,7 +745,56 @@ print(json.dumps(alerts, indent=2))</textarea>
         </article>`).join("")}</div>
       <div class="career-tip"><strong>${language === "tl" ? "Career Tip" : "Career Tip"}:</strong> ${language === "tl"
         ? "Mag-dokumento ng commands, evidence, impact, at remediation para makagawa ng portfolio na kapaki-pakinabang sa Red Hat, SOC, at Red Team roles."
-        : "Document commands, evidence, impact, and remediation to build a portfolio useful for Red Hat, SOC, and Red Team roles."}</div>`;
+        : "Document commands, evidence, impact, and remediation to build a portfolio useful for Red Hat, SOC, and Red Team roles."}</div>
+      <section class="career-resource-grid">
+        <article class="card interview-card">
+          <span class="eyebrow">Interview prep</span>
+          <h2>${language === "tl" ? "Top 15 Junior Cybersecurity / Red Hat Questions" : "Top 15 Junior Cybersecurity / Red Hat Questions"}</h2>
+          ${[
+            ["What is least privilege?","Limit users and processes only to the permissions required for their job."],
+            ["How does SELinux differ from DAC?","SELinux adds mandatory, policy-based access controls beyond owner/group/permission rules."],
+            ["What does chmod 600 do?","The owner can read/write; group and public have no permissions."],
+            ["What is the purpose of systemctl?","It manages systemd services: status, start, stop, restart, enable, and disable."],
+            ["What is firewall-cmd used for?","It manages firewalld zones, services, ports, and permanent/runtime configuration."],
+            ["What is rootless Podman?","It runs containers under a normal user identity instead of a privileged Docker daemon."],
+            ["What is TCP?","A connection-oriented, ordered, reliable transport protocol."],
+            ["What is UDP?","A connectionless transport protocol with lower overhead and no delivery guarantee."],
+            ["What is DNS?","A service that resolves names to IP addresses and other DNS records."],
+            ["What is MFA?","A second proof such as an authenticator, token, or hardware key."],
+            ["What should you preserve after an incident?","Logs, timestamps, affected systems, evidence copies, and the containment timeline."],
+            ["What is a prepared statement?","A parameterized SQL query that separates data from executable SQL syntax."],
+            ["What is a TCP retransmission?","A repeated TCP segment because the sender did not receive or confirm arrival."],
+            ["What is incident containment?","Stopping further damage while preserving evidence and uptime."],
+            ["How do you document a security finding?","Include scope, evidence, impact, severity, reproduction, remediation, and verification."]
+          ].map(([question, answer]) => `<details class="interview-item"><summary>${question}</summary><p>${answer}</p></details>`).join("")}
+        </article>
+        <article class="card error-cheat-card">
+          <span class="eyebrow">Linux / Podman errors</span>
+          <h2>${language === "tl" ? "Common Errors & Fixes" : "Common Errors & Fixes"}</h2>
+          ${[
+            ["Permission denied","Check ls -l, chmod, chown, sudo, and SELinux context."],
+            ["systemctl: unit not found","Verify service name, package installation, and systemd availability."],
+            ["Port is already allocated","Check podman ps, ss -tulpn, and port mapping collisions."],
+            ["SELinux denied","Check audit2allow/audit logs and restorecon; do not disable SELinux without review."],
+            ["No route to host","Check firewall-cmd, IP, gateway, and route configuration."],
+            ["Name or service not known","Check DNS, /etc/resolv.conf, and dig/nslookup."],
+            ["podman pull denied","Verify registry authentication, image name, and network access."],
+            ["container name already in use","Inspect podman ps -a and remove only the approved container."],
+            ["Disk full","Check df -h, du -sh, journal disk use, and container storage."],
+            ["Unable to connect to service","Check systemctl status, podman ps, ss -tulpn, and logs."],
+            ["Firewall change not active","Use --permanent then firewall-cmd --reload."],
+            ["Command not found","Check which command, PATH, package installation, or shell type."]
+          ].map(([error, fix]) => `<div class="error-row"><strong>${error}</strong><span>${fix}</span></div>`).join("")}
+        </article>
+      </section>
+      <article class="card resume-card">
+        <span class="eyebrow">Resume project bullets</span>
+        <h2>${language === "tl" ? "Copy-ready Project Bullets" : "Copy-ready Project Bullets"}</h2>
+        <textarea id="resumeBullets" readonly>Built an offline Cybersecurity Career Simulator covering Linux, SELinux, Podman, networking, packet analysis, web security, and SOC incident response.
+Documented hands-on evidence, command outputs, remediation steps, and findings from local authorized training labs.
+Analyzed synthetic SSH, DNS, HTTP, TLS, firewall, and container events using Red Hat and Linux security tools.</textarea>
+        <button class="primary-button" type="button" data-action="copy-resume-bullets">${language === "tl" ? "Copy Resume Bullets" : "Copy Resume Bullets"}</button>
+      </article>`;
   }
 
   function buildRedHatCommandReference() {
@@ -850,6 +917,16 @@ Available: help, clear, ls -la, cat /var/log/secure, chmod 600 secret.txt, sudo 
           <button class="hardening-choice" data-podman-answer="wrong">It runs containers without isolation</button>
           <button class="hardening-choice" data-podman-answer="correct">It limits container privileges to the user's namespace</button>
           <pre id="podmanOutput" class="hardening-output">Choose the best answer.</pre>
+        </article>
+        <article class="card hardening-card chmod-card"><span class="eyebrow">chmod Calculator</span><h2>${language === "tl" ? "Permission Calculator" : "Permission Calculator"}</h2>
+          ${["owner","group","public"].map(group => `
+            <div class="chmod-group"><strong>${group[0].toUpperCase()+group.slice(1)}</strong>
+              <label><input type="checkbox" data-chmod="${group}-read"> Read (4)</label>
+              <label><input type="checkbox" data-chmod="${group}-write"> Write (2)</label>
+              <label><input type="checkbox" data-chmod="${group}-execute"> Execute (1)</label>
+            </div>`).join("")}
+          <div class="chmod-result"><span>${language === "tl" ? "Numeric code" : "Numeric code"}</span><strong id="chmodCode">000</strong></div>
+          <p class="chmod-explanation" id="chmodExplanation">${language === "tl" ? "Pumili ng permissions para makita ang numeric code at gamit nito." : "Choose permissions to see the numeric code and its use."}</p>
         </article>
       </div>
       <div class="career-tip"><strong>Career Tip:</strong> ${language === "tl" ? "Sa Red Hat operations, i-test muna ang SSH at SELinux changes sa maintenance window at i-document ang rollback." : "In Red Hat operations, test SSH and SELinux changes during a maintenance window and document rollback."}</div>`;
@@ -1144,6 +1221,43 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
     if (progressText) progressText.textContent = `${missionProgress.length}/4`;
   }
 
+  function getStudyPlan() {
+    try { return JSON.parse(localStorage.getItem("cyberpath-study-plan-v1") || "[]"); }
+    catch { return []; }
+  }
+
+  function saveStudyPlan() {
+    const checked = Array.from(document.querySelectorAll("[data-study-day]:checked")).map(input => Number(input.dataset.studyDay));
+    localStorage.setItem("cyberpath-study-plan-v1", JSON.stringify(checked));
+    const count = document.getElementById("studyPlanCount");
+    if (count) count.textContent = `${checked.length}/7`;
+  }
+
+  function calculateChmod() {
+    const groups = ["owner", "group", "public"];
+    let numeric = "";
+    groups.forEach(group => {
+      let value = 0;
+      if (document.querySelector(`[data-chmod="${group}-read"]`)?.checked) value += 4;
+      if (document.querySelector(`[data-chmod="${group}-write"]`)?.checked) value += 2;
+      if (document.querySelector(`[data-chmod="${group}-execute"]`)?.checked) value += 1;
+      numeric += String(value);
+    });
+    const output = document.getElementById("chmodCode");
+    if (output) output.textContent = numeric;
+    const explanation = document.getElementById("chmodExplanation");
+    if (explanation) {
+      const meanings = {
+        "600": "Secret file: owner can read/write; group and public cannot access.",
+        "644": "Text file: owner reads/writes; group and public can read.",
+        "755": "Executable: owner has full control; group and public can read/execute.",
+        "700": "Private directory/script: owner has full control; no others.",
+        "777": "Unrestricted access: generally unsafe and rarely recommended."
+      };
+      explanation.textContent = meanings[numeric] || `${language === "tl" ? "Numeric permission" : "Numeric permission"} ${numeric}: ${language === "tl" ? "surin kung sino ang dapat makabasa, makasulat, o makapag-execute." : "review who should read, write, or execute."}`;
+    }
+  }
+
   function completeLabTask(taskId) {
     if (progress.labTasks.includes(taskId)) return;
     progress.labTasks.push(taskId);
@@ -1348,12 +1462,16 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       if (actionName === "apply-ssh-hardening") applySshHardening();
       if (actionName === "mock-login") testMockLogin();
       if (actionName === "apply-mock-defenses") applyMockDefenses();
-      if (actionName === "open-mock-social-lab") mockSocialAccountLab();
       if (actionName === "open-redhat-lab") redHatLab();
       if (actionName === "open-redhat-hardening-lab") redHatHardeningLab();
       if (actionName === "open-web-missions-lab") webMissionsLab();
       if (actionName === "open-soc-lab") socLab();
       if (actionName === "open-mock-social-lab") mockSocialAccountLab();
+      if (actionName === "copy-resume-bullets") {
+        const text = document.getElementById("resumeBullets")?.value || "";
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
+        showToast(language === "tl" ? "Na-kopya ang resume bullets." : "Resume bullets copied.");
+      }
       if (actionName === "open-dvwa") { setCareerProgress("web-missions", true); window.open("http://127.0.0.1:8083", "_blank", "noopener,noreferrer"); }
       if (actionName === "open-juice") { setCareerProgress("web-missions", true); window.open("http://127.0.0.1:3000", "_blank", "noopener,noreferrer"); }
       if (actionName === "apply-packet-filter") {
@@ -1777,6 +1895,10 @@ ${language === "tl" ? "Tamang structured answer sa browser lab." : "Correct stru
         ? query && !row.dataset.redhatCommand.includes(query)
         : false;
     });
+  });
+
+  document.addEventListener("change", event => {
+    if (event.target.matches("[data-chmod]")) calculateChmod();
   });
 
   document.addEventListener("keydown", event => {
