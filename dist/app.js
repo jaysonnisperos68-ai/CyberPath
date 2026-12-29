@@ -94,11 +94,9 @@
       : "Learn the basics of how devices connect and communicate across a network.";
 
     const roadmapName = language === "tl"
-      ? ["Red Hat/Linux", "Hardening", "Packet analysis", "Web security", "SOC response"]
-      : ["Red Hat/Linux", "Hardening", "Packet analysis", "Web security", "SOC response"];
-    const states = language === "tl"
-      ? ["Available", "Available", "Available", "Available", "Available"]
-      : ["Available", "Available", "Available", "Available", "Available"];
+      ? ["Cybersecurity Fundamentals", "Red Hat/Linux", "Hardening", "Packet analysis", "Web security", "SOC response", "Programming"]
+      : ["Cybersecurity Fundamentals", "Red Hat/Linux", "Hardening", "Packet analysis", "Web security", "SOC response", "Programming"];
+    const states = Array(7).fill(language === "tl" ? "Available" : "Available");
 
     viewContainer.innerHTML = `
       <div class="page-heading">
@@ -107,6 +105,14 @@
       </div>
       <div class="dashboard-grid">
         <section>
+          <article class="card continue-card security-start-card">
+            <div>
+              <span class="eyebrow">${language === "tl" ? "Phase 01 · Nagsisimula" : "Phase 01 · Beginner"}</span>
+              <h2>${language === "tl" ? "Cybersecurity Fundamentals" : "Cybersecurity Fundamentals"}</h2>
+              <p>${language === "tl" ? "Unawain ang CIA triad, risk, threats, authentication, authorization, cryptography, at incident response." : "Understand the CIA triad, risk, threats, identity, cryptography, and incident response."}</p>
+              <button class="primary-button" type="button" data-action="open-security-fundamentals">${language === "tl" ? "Simulan ang Phase 01" : "Start Phase 01"}</button>
+            </div>
+          </article>
           <article class="card continue-card">
             <div>
               <span class="eyebrow">${core.text("continueLearning")}</span>
@@ -189,20 +195,20 @@
     setActiveNav("roadmap");
     activeRoute = { view: "roadmap", catalog: null, section: null, lab: null };
     const modules = language === "tl" ? [
-      ["01", "Red Hat Linux Basics", "chmod, systemctl, journal/log review, at failed login analysis", "AVAILABLE"],
-      ["02", "Red Hat Hardening at Podman", "firewall-cmd, SELinux, rootless containers, at secure configuration", "AVAILABLE"],
-      ["03", "Wireshark at tcpdump Packet Lab", "HTTP, DNS, TCP, TLS, packet filters, at credential exposure analysis", "AVAILABLE"],
-      ["04", "Web Exploitation Missions", "Guided local Juice Shop at DVWA challenges", "AVAILABLE"],
-      ["05", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, at reporting", "AVAILABLE"],
-      ["06", "Cybersecurity Fundamentals", "CIA triad, risk, threats, identity, cryptography, malware, at incident response", "AVAILABLE"],
+      ["01", "Cybersecurity Fundamentals", "CIA triad, risk, threats, identity, cryptography, malware, at incident response", "AVAILABLE"],
+      ["02", "Red Hat Linux Basics", "chmod, systemctl, journal/log review, at failed login analysis", "AVAILABLE"],
+      ["03", "Red Hat Hardening at Podman", "firewall-cmd, SELinux, rootless containers, at secure configuration", "AVAILABLE"],
+      ["04", "Wireshark at tcpdump Packet Lab", "HTTP, DNS, TCP, TLS, packet filters, at credential exposure analysis", "AVAILABLE"],
+      ["05", "Web Exploitation Missions", "Guided local Juice Shop at DVWA challenges", "AVAILABLE"],
+      ["06", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, at reporting", "AVAILABLE"],
       ["07", "Cybersecurity Programming", "Python, Bash, PowerShell, SQL, JavaScript, Go, C/C++, Ruby, at secure scripting", "AVAILABLE"]
     ] : [
-      ["01", "Red Hat Linux Basics", "chmod, systemctl, journal/log review, and failed login analysis", "AVAILABLE"],
-      ["02", "Red Hat Hardening and Podman", "firewall-cmd, SELinux, rootless containers, and secure configuration", "AVAILABLE"],
-      ["03", "Wireshark and tcpdump Packet Lab", "HTTP, DNS, TCP, TLS, packet filters, and credential exposure analysis", "AVAILABLE"],
-      ["04", "Web Exploitation Missions", "Guided local Juice Shop and DVWA challenges", "AVAILABLE"],
-      ["05", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, and reporting", "AVAILABLE"],
-      ["06", "Cybersecurity Fundamentals", "CIA triad, risk, threats, identity, cryptography, malware, and incident response", "AVAILABLE"],
+      ["01", "Cybersecurity Fundamentals", "CIA triad, risk, threats, identity, cryptography, malware, and incident response", "AVAILABLE"],
+      ["02", "Red Hat Linux Basics", "chmod, systemctl, journal/log review, and failed login analysis", "AVAILABLE"],
+      ["03", "Red Hat Hardening and Podman", "firewall-cmd, SELinux, rootless containers, and secure configuration", "AVAILABLE"],
+      ["04", "Wireshark and tcpdump Packet Lab", "HTTP, DNS, TCP, TLS, packet filters, and credential exposure analysis", "AVAILABLE"],
+      ["05", "Web Exploitation Missions", "Guided local Juice Shop and DVWA challenges", "AVAILABLE"],
+      ["06", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, and reporting", "AVAILABLE"],
       ["07", "Cybersecurity Programming", "Python, Bash, PowerShell, SQL, JavaScript, Go, C/C++, Ruby, and secure scripting", "AVAILABLE"]
     ];
 
@@ -211,12 +217,12 @@
       <div class="roadmap-full">
         ${modules.map(([number, title, description, status], index) => `
           <article class="roadmap-module active" ${
-            index === 0 ? 'data-action="open-redhat-lab" role="button" tabindex="0"' :
-            index === 1 ? 'data-action="open-redhat-hardening-lab" role="button" tabindex="0"' :
-            index === 2 ? 'data-action="open-packet-analysis-lab" role="button" tabindex="0"' :
-            index === 3 ? 'data-action="open-web-missions-lab" role="button" tabindex="0"' :
-            index === 4 ? 'data-action="open-soc-lab" role="button" tabindex="0"' :
-            index === 5 ? 'data-action="open-security-fundamentals" role="button" tabindex="0"' :
+            index === 0 ? 'data-action="open-security-fundamentals" role="button" tabindex="0"' :
+            index === 1 ? 'data-action="open-redhat-lab" role="button" tabindex="0"' :
+            index === 2 ? 'data-action="open-redhat-hardening-lab" role="button" tabindex="0"' :
+            index === 3 ? 'data-action="open-packet-analysis-lab" role="button" tabindex="0"' :
+            index === 4 ? 'data-action="open-web-missions-lab" role="button" tabindex="0"' :
+            index === 5 ? 'data-action="open-soc-lab" role="button" tabindex="0"' :
             index === 6 ? 'data-action="open-cybersecurity-programming" role="button" tabindex="0"' :
             ""
           }>
