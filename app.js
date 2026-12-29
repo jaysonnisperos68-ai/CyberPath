@@ -8,6 +8,8 @@
   const redBlueLesson = window.redBlueLesson;
   const scriptingLesson = window.scriptingLesson;
   const packetAnalysisLesson = window.packetAnalysisLesson;
+  const securityFundamentalsLesson = window.securityFundamentalsLesson;
+  const cybersecurityProgrammingLesson = window.cybersecurityProgrammingLesson;
   const viewContainer = document.getElementById("viewContainer");
   const sidebar = document.getElementById("sidebar");
 
@@ -191,13 +193,17 @@
       ["02", "Red Hat Hardening at Podman", "firewall-cmd, SELinux, rootless containers, at secure configuration", "AVAILABLE"],
       ["03", "Wireshark at tcpdump Packet Lab", "HTTP, DNS, TCP, TLS, packet filters, at credential exposure analysis", "AVAILABLE"],
       ["04", "Web Exploitation Missions", "Guided local Juice Shop at DVWA challenges", "AVAILABLE"],
-      ["05", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, at reporting", "AVAILABLE"]
+      ["05", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, at reporting", "AVAILABLE"],
+      ["06", "Cybersecurity Fundamentals", "CIA triad, risk, threats, identity, cryptography, malware, at incident response", "AVAILABLE"],
+      ["07", "Cybersecurity Programming", "Python, Bash, PowerShell, SQL, JavaScript, Go, C/C++, Ruby, at secure scripting", "AVAILABLE"]
     ] : [
       ["01", "Red Hat Linux Basics", "chmod, systemctl, journal/log review, and failed login analysis", "AVAILABLE"],
       ["02", "Red Hat Hardening and Podman", "firewall-cmd, SELinux, rootless containers, and secure configuration", "AVAILABLE"],
       ["03", "Wireshark and tcpdump Packet Lab", "HTTP, DNS, TCP, TLS, packet filters, and credential exposure analysis", "AVAILABLE"],
       ["04", "Web Exploitation Missions", "Guided local Juice Shop and DVWA challenges", "AVAILABLE"],
-      ["05", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, and reporting", "AVAILABLE"]
+      ["05", "SOC Incident Response", "Attack logs, firewall decisions, code fixes, containment, and reporting", "AVAILABLE"],
+      ["06", "Cybersecurity Fundamentals", "CIA triad, risk, threats, identity, cryptography, malware, and incident response", "AVAILABLE"],
+      ["07", "Cybersecurity Programming", "Python, Bash, PowerShell, SQL, JavaScript, Go, C/C++, Ruby, and secure scripting", "AVAILABLE"]
     ];
 
     viewContainer.innerHTML = `
@@ -210,6 +216,8 @@
             index === 2 ? 'data-action="open-packet-analysis-lab" role="button" tabindex="0"' :
             index === 3 ? 'data-action="open-web-missions-lab" role="button" tabindex="0"' :
             index === 4 ? 'data-action="open-soc-lab" role="button" tabindex="0"' :
+            index === 5 ? 'data-action="open-security-fundamentals" role="button" tabindex="0"' :
+            index === 6 ? 'data-action="open-cybersecurity-programming" role="button" tabindex="0"' :
             ""
           }>
             <div class="module-number">${number}</div>
@@ -337,6 +345,14 @@ Default Gateway . . . . : 192.168.1.1</pre>
 
   function packetAnalysisView(sectionId = "capture") {
     genericLesson(packetAnalysisLesson, 6, sectionId);
+  }
+
+  function securityFundamentalsView(sectionId = "confidentiality") {
+    genericLesson(securityFundamentalsLesson, 7, sectionId);
+  }
+
+  function cybersecurityProgrammingView(sectionId = "python") {
+    genericLesson(cybersecurityProgrammingLesson, 8, sectionId);
   }
 
   function scriptingLabView() {
@@ -1441,6 +1457,8 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       else if (catalogSection.dataset.catalog === securityOperationsLesson.id) securityOperationsView(catalogSection.dataset.section);
       else if (catalogSection.dataset.catalog === redBlueLesson.id) redBlueView(catalogSection.dataset.section);
       else if (catalogSection.dataset.catalog === scriptingLesson.id) scriptingView(catalogSection.dataset.section);
+      else if (catalogSection.dataset.catalog === securityFundamentalsLesson.id) securityFundamentalsView(catalogSection.dataset.section);
+      else if (catalogSection.dataset.catalog === cybersecurityProgrammingLesson.id) cybersecurityProgrammingView(catalogSection.dataset.section);
       else networkLesson(catalogSection.dataset.section);
     }
 
@@ -1459,6 +1477,8 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       if (actionName === "open-scripting-lesson") scriptingView();
       if (actionName === "open-packet-analysis-lesson") packetAnalysisView();
       if (actionName === "open-packet-analysis-lab") packetAnalysisLab();
+      if (actionName === "open-security-fundamentals") securityFundamentalsView();
+      if (actionName === "open-cybersecurity-programming") cybersecurityProgrammingView();
       if (actionName === "apply-ssh-hardening") applySshHardening();
       if (actionName === "mock-login") testMockLogin();
       if (actionName === "apply-mock-defenses") applyMockDefenses();
@@ -1530,6 +1550,22 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
       if (actionName === "previous-scripting-automation") {
         const index = Number(action.dataset.index);
         scriptingView(scriptingLesson.sections[index - 1].id);
+      }
+      if (actionName === "next-security-fundamentals") {
+        const index = Number(action.dataset.index);
+        securityFundamentalsView(securityFundamentalsLesson.sections[index + 1].id);
+      }
+      if (actionName === "previous-security-fundamentals") {
+        const index = Number(action.dataset.index);
+        securityFundamentalsView(securityFundamentalsLesson.sections[index - 1].id);
+      }
+      if (actionName === "next-cybersecurity-programming") {
+        const index = Number(action.dataset.index);
+        cybersecurityProgrammingView(cybersecurityProgrammingLesson.sections[index + 1].id);
+      }
+      if (actionName === "previous-cybersecurity-programming") {
+        const index = Number(action.dataset.index);
+        cybersecurityProgrammingView(cybersecurityProgrammingLesson.sections[index - 1].id);
       }
       if (actionName === "show-hint") {
         const hint = action.closest(".coaching-panel")?.querySelector(".hint-text");
@@ -1933,6 +1969,8 @@ ${language === "tl" ? "Tamang structured answer sa browser lab." : "Correct stru
       else if (activeRoute.catalog === scriptingLesson.id) scriptingView(activeRoute.section);
       else if (activeRoute.catalog === securityOperationsLesson.id) securityOperationsView(activeRoute.section);
       else if (activeRoute.catalog === redBlueLesson.id) redBlueView(activeRoute.section);
+      else if (activeRoute.catalog === securityFundamentalsLesson.id) securityFundamentalsView(activeRoute.section);
+      else if (activeRoute.catalog === cybersecurityProgrammingLesson.id) cybersecurityProgrammingView(activeRoute.section);
       else networkLesson(activeRoute.section);
     }
     else dashboard();
