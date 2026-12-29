@@ -45,8 +45,6 @@
 
   function setActiveNav(view) {
     activeRoute.view = view;
-    const backButton = document.getElementById("backButton");
-    if (backButton) backButton.classList.toggle("visible", view !== "dashboard");
     document.querySelectorAll("[data-view]").forEach(button => {
       button.classList.toggle("active", button.dataset.view === view);
     });
@@ -1916,23 +1914,6 @@ ${language === "tl" ? "Tamang structured answer sa browser lab." : "Correct stru
   });
 
   document.getElementById("menuButton").addEventListener("click", () => sidebar.classList.toggle("open"));
-  document.getElementById("backButton").addEventListener("click", () => {
-    if (activeRoute.view === "lesson") {
-      const activeSection = document.querySelector("[data-catalog].active");
-      if (activeSection) {
-        const catalogId = activeSection.dataset.catalog;
-        if (catalogId === networkingLesson.id) networkLesson();
-        else if (catalogId === linuxLesson.id) linuxLessonView();
-        else if (catalogId === scriptingLesson.id) scriptingView();
-        else if (catalogId === securityOperationsLesson.id) securityOperationsView();
-        else if (catalogId === redBlueLesson.id) redBlueView();
-        else if (catalogId === packetAnalysisLesson.id) packetAnalysisView();
-        else roadmap();
-        return;
-      }
-    }
-    dashboard();
-  });
   document.getElementById("languageButton").addEventListener("click", () => {
     language = language === "en" ? "tl" : "en";
     core.setLanguage(language);

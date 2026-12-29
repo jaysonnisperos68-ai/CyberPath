@@ -77,9 +77,6 @@ button { cursor: pointer; }
 
 .main-content { grid-column:2; min-width:0; }
 .topbar { height:68px; display:flex; align-items:center; justify-content:flex-end; padding:0 34px; padding-top:env(safe-area-inset-top); background:var(--surface); border-bottom:1px solid var(--line); }
-.back-button { width:38px; height:38px; display:none; place-items:center; margin-right:auto; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--text); }
-.back-button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-.back-button.visible { display:grid; }
 .topbar-actions { display:flex; align-items:center; gap:16px; }
 .theme-button { width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--text); }
 .theme-button svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
