@@ -150,6 +150,9 @@ button { cursor: pointer; }
 .lesson-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--line); }
 .lesson-section h2 { margin:0 0 12px; font-size:20px; }
 .lesson-section p, .lesson-section li { color:#53627a; line-height:1.72; }
+.learning-steps { margin:12px 0 18px; padding-left:22px; }
+.learning-steps li { margin:7px 0; }
+.network-learning-guide .example-box { margin-top:14px; }
 .callout { border-left:4px solid var(--primary); border-radius:7px; background:#edf8f8; padding:14px 16px; margin:16px 0; color:#355c66; }
 .example-box { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .example-box .mini-card { border:1px solid var(--line); border-radius:8px; padding:16px; background:#fafcff; }

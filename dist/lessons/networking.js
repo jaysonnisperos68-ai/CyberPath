@@ -273,5 +273,85 @@ window.networkingLesson = {
         answer: 1
       }
     }
-  ]
+  ],
+  guides: {
+    concept: {
+      tl: ["Alamin kung bakit kailangan ng network.", "Kilalanin ang devices at shared resources.", "Tukuyin kung paano nagbabahagi ng data ang devices."],
+      en: ["Identify why devices need a network.", "Name the connected devices and shared resources.", "Explain how data moves between devices."],
+      example: "Laptop → Wi-Fi router → internet → web server",
+      expected: "A network connects devices, provides addressing, uses protocols, and delivers data."
+    },
+    topologies: {
+      tl: ["Piliin kung gaano kalaki ang area.", "Tukuyin kung LAN, WAN, WLAN, o internet.", "Iugnay ang type sa saklaw at access needs."],
+      en: ["Identify the geographic coverage.", "Classify it as LAN, WAN, WLAN, or internet.", "Match the network type to its use case."],
+      example: "Computer lab = LAN | mobile Wi-Fi = WLAN | branch offices = WAN",
+      expected: "LAN is local, WAN links distant networks, WLAN uses Wi-Fi, and internet interconnects networks."
+    },
+    devices: {
+      tl: ["Suriin kung local forwarding ba o cross-network routing.", "Piliin ang switch, router, hub, o access point.", "I-check ang configuration at unnecessary exposure."],
+      en: ["Determine whether traffic stays local or crosses networks.", "Choose the correct network device.", "Check configuration and unnecessary exposure."],
+      example: "Device → switch → router → internet",
+      expected: "Switch forwards within LAN; router routes between networks; AP provides Wi-Fi."
+    },
+    osi: {
+      tl: ["Basahin ang problema at tukuyin ang affected layer.", "I-compare sa OSI at TCP/IP equivalents.", "Hanapin ang control na dapat tanggalin o ayusin."],
+      en: ["Read the problem and identify the affected layer.", "Compare OSI and TCP/IP equivalents.", "Choose the control that should fix or inspect it."],
+      example: "Cannot open HTTPS: Application = browser, Transport = TCP 443, Network = IP",
+      expected: "OSI 7 → TCP/IP 4; HTTPS uses application/TLS, TCP, IP, and link layers."
+    },
+    ip: {
+      tl: ["Basahin ang address at version.", "Tignan kung private o public ang range.", "I-check kung tama ang IP at gateway."],
+      en: ["Read the address and identify the IP version.", "Determine whether the range is private or public.", "Verify the IP and gateway configuration."],
+      example: "IPv4: 192.168.1.10 | IPv6: 2001:db8::10",
+      expected: "IPv4 has four dotted decimal octets; IPv6 uses hexadecimal groups."
+    },
+    subnet: {
+      tl: ["Hanapin ang network address.", "Gamitin ang CIDR prefix bilang network bits.", "Ayusin ang host range at broadcast address."],
+      en: ["Find the network address.", "Use the CIDR prefix for network bits.", "Calculate host range and broadcast address."],
+      example: "192.168.1.0/24 → network 192.168.1.0, hosts 192.168.1.1-254",
+      expected: "Network: 192.168.1.0 | Hosts: 192.168.1.1-254 | Broadcast: 192.168.1.255"
+    },
+    gateway: {
+      tl: ["I-check kung local ba ang destination.", "Kung external, ipadala sa default gateway.", "Sundan ang routing table sa next hop."],
+      en: ["Check whether the destination is on the local subnet.", "Send external destinations to the default gateway.", "Follow the routing table to the next hop."],
+      example: "192.168.1.10 → 192.168.1.1 → internet",
+      expected: "A packet for an external subnet exits through the default gateway."
+    },
+    services: {
+      tl: ["Gamitin ang DNS para makuha ang IP.", "Tugunan kung DHCP ang namamahagi ng settings.", "I-check ang NAT para sa private-to-public translation."],
+      en: ["Use DNS to resolve a name.", "Check whether DHCP supplied network settings.", "Identify NAT's private-to-public translation."],
+      example: "DNS: example.com → 93.184.216.34 | DHCP: laptop receives 192.168.1.50",
+      expected: "DNS resolves names; DHCP assigns settings; NAT translates addresses."
+    },
+    mac: {
+      tl: ["Hanapin ang local IPv4 address.", "I-check ang ARP cache.", "I-match ang IP sa MAC address sa loob ng LAN."],
+      en: ["Find the local IPv4 address.", "Inspect the ARP cache.", "Match the IPv4 address to its LAN MAC address."],
+      example: "arp -a",
+      expected: "The output should show an IP-to-MAC mapping from the local ARP cache."
+    },
+    ports: {
+      tl: ["Basahin ang service at destination port.", "Kilalanin kung TCP o UDP.", "I-check kung legally open at kailangang i-expose."],
+      en: ["Read the service and destination port.", "Identify TCP or UDP.", "Verify that only required ports are exposed."],
+      example: "443/TCP = HTTPS | 53/UDP = DNS | 22/TCP = SSH",
+      expected: "Port identifies an application; protocol determines delivery behavior."
+    },
+    packets: {
+      tl: ["Kumuha lamang ng packet sa authorized lab.", "Tukuyin ang frame, packet, segment, at payload.", "Hanapin ang source, destination, at protocol."],
+      en: ["Capture traffic only in an authorized lab.", "Identify frame, packet, segment, and payload.", "Find source, destination, and protocol."],
+      example: "Wireshark packet: Ethernet → IPv4 → TCP → HTTP",
+      expected: "Encapsulation adds layer-specific headers around application data."
+    },
+    troubleshooting: {
+      tl: ["I-check ang interface at IP.", "I-ping ang gateway.", "I-test ang DNS at remote service."],
+      en: ["Check the interface and IP.", "Ping the gateway.", "Test DNS and the remote service."],
+      example: "ipconfig /all → ping 192.168.1.1 → nslookup example.com",
+      expected: "If ping works but DNS fails, the issue is name resolution."
+    },
+    security: {
+      tl: ["Hanapin ang unnecessary exposure.", "I-apply ang segmentation at least privilege.", "I-enable ang TLS at i-review ang firewall."],
+      en: ["Find unnecessary exposure.", "Apply segmentation and least privilege.", "Enable TLS and review firewall rules."],
+      example: "Separate user VLAN → firewall deny by default → HTTPS/TLS",
+      expected: "Only authorized systems may be tested; expose only required services."
+    }
+  }
 };

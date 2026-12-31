@@ -244,6 +244,22 @@
     const quiz = lessonContent(section, "quiz");
     let body = content ? content.join("") : "";
 
+    if (catalog.guides && catalog.guides[section.id]) {
+      const guide = catalog.guides[section.id];
+      const tl = language === "tl";
+      body += `<div class="lesson-section network-learning-guide">
+        <h2>${tl ? "Hakbang-hakbang na paliwanag" : "Step-by-step explanation"}</h2>
+        <ol class="learning-steps">${(tl ? guide.tl : guide.en).map(step => `<li>${step}</li>`).join("")}</ol>
+        <div class="example-box">
+          <div class="mini-card"><strong>${tl ? "Halimbawa" : "Example"}</strong><p>${guide.example}</p></div>
+          <div class="mini-card"><strong>${tl ? "Expected output / resulta" : "Expected output / result"}</strong><p>${guide.expected}</p></div>
+        </div>
+        <div class="callout"><strong>${tl ? "Bakit mahalaga:" : "Why it matters:"}</strong> ${tl
+          ? "Mahalaga ito sa troubleshooting, secure configuration, at tamang pag-audit ng network."
+          : "This is important for troubleshooting, secure configuration, and accurate network auditing."}</div>
+      </div>`;
+    }
+
     if (exercise) {
       body += `<div class="lesson-section"><div class="exercise" data-exercise="${exercise.answer}">
         <h3>${exercise.title}</h3><p>${exercise.prompt}</p>
@@ -288,17 +304,32 @@ ls -la -> . .. note.txt scan_lab.sh</pre>
     }
 
     if (catalog.id === "networking-basics") {
+      const networkRunnerTasks = {
+        concept: ["ipconfig", "Tingnan ang basic device configuration.", "IPv4 Address . . . . . : 192.168.1.10\nSubnet Mask . . . . . . : 255.255.255.0"],
+        topologies: ["ipconfig", "Tukuyin kung local device ba ang iyong connection.", "Adapter: Wi-Fi\nIPv4 Address: 192.168.1.10"],
+        devices: ["ipconfig", "Kunan ang gateway at tukuyin ang router.", "Default Gateway . . . . : 192.168.1.1"],
+        osi: ["ping 192.168.1.1", "I-test ang Network at Transport reachability.", "Reply from 192.168.1.1: bytes=32 time<1ms"],
+        ip: ["ipconfig", "Hanapin ang IPv4 address ng simulated device.", "IPv4 Address . . . . . : 192.168.1.10"],
+        subnet: ["ipconfig", "I-compare ang IP at subnet mask.", "IPv4: 192.168.1.10\nMask: 255.255.255.0\nNetwork: 192.168.1.0/24"],
+        gateway: ["ping 192.168.1.1", "I-verify kung reachable ang default gateway.", "Reply from 192.168.1.1: bytes=32 time<1ms"],
+        services: ["nslookup example.com", "I-test ang DNS name resolution.", "Name: example.com\nAddress: 93.184.216.34"],
+        mac: ["arp -a", "Ihanap ang gateway IP at kaugnay na MAC.", "192.168.1.1  aa-bb-cc-dd-ee-ff dynamic"],
+        ports: ["netstat -an", "I-inspect ang listening at established ports.", "TCP 0.0.0.0:22 LISTEN\nTCP 0.0.0.0:443 LISTEN"],
+        packets: ["ping 192.168.1.1", "Kumuha ng simple echo traffic sa authorized lab.", "ICMP Echo Request → ICMP Echo Reply"],
+        troubleshooting: ["ping 192.168.1.1", "I-start ang troubleshooting sa gateway.", "Reply from 192.168.1.1: bytes=32 time<1ms"],
+        security: ["netstat -an", "I-review ang exposed listening ports.", "TCP 127.0.0.1:8084 LISTEN"]
+      };
+      const [runnerCommand, runnerTask, runnerOutput] = networkRunnerTasks[section.id] || networkRunnerTasks.ip;
+      const runnerText = language === "tl" ? runnerTask : runnerTask.replace("Tingnan", "View").replace("Tukuyin", "Identify").replace("Hanapin", "Find").replace("I-compare", "Compare").replace("I-verify", "Verify").replace("I-test", "Test").replace("Ihanap", "Find").replace("I-inspect", "Inspect").replace("Kumuha", "Capture").replace("I-start", "Start").replace("I-review", "Review");
       body += `<div class="lesson-section"><h2>${language === "tl" ? "Subukan ang network command" : "Try a network command"}</h2>
         <div class="lesson-runner" data-runner="network">
           <div class="runner-task">${language === "tl"
-            ? "Task: gamitin ang <strong>ipconfig</strong> para makita ang IP address ng simulated device."
-            : "Task: use <strong>ipconfig</strong> to view the simulated device IP address."}</div>
+            ? `Task: patakbuhin ang <strong>${runnerCommand}</strong>. ${runnerText}`
+            : `Task: run <strong>${runnerCommand}</strong>. ${runnerText.replace("ang ", "").replace("ng ", "")}`}</div>
           <div class="runner-input-row"><span>learner@cyberpath:~$</span><input type="text" aria-label="Network command" placeholder="Type the command"></div>
           <button class="primary-button" type="button" data-action="run-lesson-command">${language === "tl" ? "I-execute" : "Execute"}</button>
           <pre class="runner-output">Expected:
-IPv4 Address . . . . . : 192.168.1.10
-Subnet Mask . . . . . . : 255.255.255.0
-Default Gateway . . . . : 192.168.1.1</pre>
+${runnerOutput}</pre>
         </div></div>`;
     }
 
@@ -1802,6 +1833,7 @@ ${language === "tl" ? "I-type ang" : "Type"} <strong>help</strong> ${language ==
         "ip route": "$ ip route\ndefault via 192.168.1.1 dev eth0",
         "arp -a": "$ arp -a\n192.168.1.1 at aa-bb-cc-dd-ee-ff",
         "netstat -ano": "$ netstat -ano\nTCP 0.0.0.0:3000 LISTENING",
+        "netstat -an": "$ netstat -an\nTCP 127.0.0.1:8084 LISTENING\nTCP 0.0.0.0:443 LISTENING",
         "route print": "$ route print\nIPv4 Route Table: default route 0.0.0.0 via 192.168.1.1",
         "curl -i http://127.0.0.1:3000": "$ curl -i http://127.0.0.1:3000\nHTTP/1.1 200 OK",
         "ss -tulpn": "$ ss -tulpn\nLISTEN 127.0.0.1:3000"
